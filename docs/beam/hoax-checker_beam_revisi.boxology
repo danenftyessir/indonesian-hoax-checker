@@ -1,0 +1,869 @@
+{
+ "class": "GraphLinksModel",
+ "modelData": {
+  "boxologyId": "hoax-checker-pipeline",
+  "boxologyLabel": "Hoax/Misinformation Checker Pipeline"
+ },
+ "nodeDataArray": [
+  {
+   "key": "actor_user",
+   "label": "User",
+   "name": "Actor",
+   "type": "Actor",
+   "shape": "Triangle",
+   "color": "#ffe0b2",
+   "stroke": "#ef6c00",
+   "loc": "-52.79997863769541 839.9000213623048",
+   "width": 90,
+   "height": 80
+  },
+  {
+   "key": "input_text",
+   "label": "Teks Klaim/Artikel Mentah",
+   "name": "Data",
+   "type": "Data",
+   "shape": "Rectangle",
+   "color": "#90ee90",
+   "stroke": "#2d7a2d",
+   "loc": "145.5 840",
+   "width": 199,
+   "height": 60
+  },
+  {
+   "key": "preprocess",
+   "label": "Praproses &\nSegmentasi Kalimat",
+   "name": "Transform",
+   "type": "Transform",
+   "shape": "RoundedRectangle",
+   "color": "#ffb6c1",
+   "stroke": "#cd5c5c",
+   "loc": "384.13690680446274 840",
+   "width": 165,
+   "height": 60
+  },
+  {
+   "key": "tokens",
+   "label": "Kalimat & Token",
+   "name": "Data",
+   "type": "Data",
+   "shape": "Rectangle",
+   "color": "#90ee90",
+   "stroke": "#2d7a2d",
+   "loc": "578.6236246446775 850.3422196683769",
+   "width": 120,
+   "height": 60
+  },
+  {
+   "key": "ner_infer",
+   "label": "Named Entity\nRecognition (2 layer)",
+   "name": "Infer",
+   "type": "Infer",
+   "shape": "RoundedRectangle",
+   "color": "#fffacd",
+   "stroke": "#b8860b",
+   "loc": "777.1751493219172 849.7017071331552",
+   "width": 180,
+   "height": 60
+  },
+  {
+   "key": "entities",
+   "label": "Entitas &\nSpan CLAIM",
+   "name": "Symbol",
+   "type": "Symbol",
+   "shape": "Rectangle",
+   "color": "#d0d0d0",
+   "stroke": "#808080",
+   "loc": "974.4561492256677 849.7017071331552",
+   "width": 170,
+   "height": 60
+  },
+  {
+   "key": "feature_extract",
+   "label": "Gerbang ≥200 Kata\n& Tokenisasi",
+   "name": "Transform",
+   "type": "Transform",
+   "shape": "RoundedRectangle",
+   "color": "#ffb6c1",
+   "stroke": "#cd5c5c",
+   "loc": "1195 840",
+   "width": 160,
+   "height": 60
+  },
+  {
+   "key": "features",
+   "label": "Token\nIndoBERT",
+   "name": "Data",
+   "type": "Data",
+   "shape": "Rectangle",
+   "color": "#90ee90",
+   "stroke": "#2d7a2d",
+   "loc": "1400 840",
+   "width": 120,
+   "height": 60
+  },
+  {
+   "key": "cls_infer",
+   "label": "Klasifikasi Hoaks",
+   "name": "Infer",
+   "type": "Infer",
+   "shape": "RoundedRectangle",
+   "color": "#fffacd",
+   "stroke": "#b8860b",
+   "loc": "1565 840",
+   "width": 155,
+   "height": 60
+  },
+  {
+   "key": "cls_label",
+   "label": "Label Hoaks/Fakta & Skor",
+   "name": "Symbol",
+   "type": "Symbol",
+   "shape": "Rectangle",
+   "color": "#d0d0d0",
+   "stroke": "#808080",
+   "loc": "1765 840",
+   "width": 185,
+   "height": 60
+  },
+  {
+   "key": "sim_retrieve",
+   "label": "Deteksi Kemiripan\n(cosine ≥ 0,837)",
+   "name": "Infer",
+   "type": "Infer",
+   "shape": "RoundedRectangle",
+   "color": "#fffacd",
+   "stroke": "#b8860b",
+   "loc": "1995 840",
+   "width": 175,
+   "height": 60
+  },
+  {
+   "key": "candidates",
+   "label": "Kandidat Klaim\nTerbantah (top-5)",
+   "name": "Data",
+   "type": "Data",
+   "shape": "Rectangle",
+   "color": "#90ee90",
+   "stroke": "#2d7a2d",
+   "loc": "2215 840",
+   "width": 180,
+   "height": 60
+  },
+  {
+   "key": "stance_infer",
+   "label": "Deteksi Sikap\n(NLI dua arah)",
+   "name": "Infer",
+   "type": "Infer",
+   "shape": "RoundedRectangle",
+   "color": "#fffacd",
+   "stroke": "#b8860b",
+   "loc": "2440 840",
+   "width": 160,
+   "height": 60
+  },
+  {
+   "key": "evidence",
+   "label": "Bukti & Label Sikap",
+   "name": "Data",
+   "type": "Data",
+   "shape": "Rectangle",
+   "color": "#90ee90",
+   "stroke": "#2d7a2d",
+   "loc": "2645 840",
+   "width": 175,
+   "height": 60
+  },
+  {
+   "key": "verdict",
+   "label": "Indikasi Kredibilitas:\nRendah / Tinjauan Manusia /\nTidak Terindikasi",
+   "name": "Data",
+   "type": "Data",
+   "shape": "Rectangle",
+   "color": "#90ee90",
+   "stroke": "#2d7a2d",
+   "loc": "3115.0 840",
+   "width": 230,
+   "height": 85
+  },
+  {
+   "key": "ner_model",
+   "label": "IndoBERT-p1\nNER",
+   "name": "Model",
+   "type": "Model",
+   "shape": "Hexagon",
+   "color": "#42a5f5",
+   "stroke": "#1565c0",
+   "loc": "777.5054744661628 1007.8923630093942",
+   "width": 150,
+   "height": 65
+  },
+  {
+   "key": "ner_train_data",
+   "label": "Data Latih NER\n(NERGrit + Seed Set)",
+   "name": "Data",
+   "type": "Data",
+   "shape": "Rectangle",
+   "color": "#90ee90",
+   "stroke": "#2d7a2d",
+   "loc": "320 1008",
+   "width": 190,
+   "height": 60
+  },
+  {
+   "key": "ner_train",
+   "label": "Pelatihan\nModel NER",
+   "name": "Train",
+   "type": "Train",
+   "shape": "RoundedRectangle",
+   "color": "#ffc2a0",
+   "stroke": "#c05f30",
+   "loc": "560 1008",
+   "width": 160,
+   "height": 60
+  },
+  {
+   "key": "cls_model",
+   "label": "IndoBERT-p1\nKlasifikasi",
+   "name": "Model",
+   "type": "Model",
+   "shape": "Hexagon",
+   "color": "#42a5f5",
+   "stroke": "#1565c0",
+   "loc": "1565.29001121521 1005.8800448608399",
+   "width": 175,
+   "height": 65
+  },
+  {
+   "key": "claim_db",
+   "label": "Basis 3.048 Klaim\nTerbantah Komdigi",
+   "name": "Data",
+   "type": "Data",
+   "shape": "Rectangle",
+   "color": "#90ee90",
+   "stroke": "#2d7a2d",
+   "loc": "1799.9900224304201 1002.94002243042",
+   "width": 215,
+   "height": 65
+  },
+  {
+   "key": "emb_model",
+   "label": "multilingual\nE5-base",
+   "name": "Model",
+   "type": "Model",
+   "shape": "Hexagon",
+   "color": "#42a5f5",
+   "stroke": "#1565c0",
+   "loc": "2025 1000",
+   "width": 155,
+   "height": 65
+  },
+  {
+   "key": "stance_model",
+   "label": "mDeBERTa NLI\n(zero-shot)",
+   "name": "Model",
+   "type": "Model",
+   "shape": "Hexagon",
+   "color": "#42a5f5",
+   "stroke": "#1565c0",
+   "loc": "2440 1000",
+   "width": 160,
+   "height": 65
+  },
+  {
+   "key": "system_box",
+   "category": "beamCard",
+   "label": "System: Pemeriksa Hoaks/Misinformasi",
+   "subtext": "Pipeline NLP: NER, klasifikasi hoaks (teks ≥ 200 kata), dan retrieval + stance terhadap klaim terbantah Komdigi; verdict mendahulukan bukti.",
+   "name": "System",
+   "type": "System",
+   "color": "#e8f5e9",
+   "stroke": "#388e3c",
+   "loc": "22.04494953207319 361.01631761504603",
+   "size": "800 90"
+  },
+  {
+   "key": "context_box",
+   "category": "beamCard",
+   "label": "Context",
+   "subtext": "Alat bantu verifikasi awal untuk berita seputar Indonesia, bukan pemutus akhir. Basis data klaim terbantah bersumber dari daftar klarifikasi hoaks Komdigi.",
+   "name": "Context",
+   "type": "Context",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "loc": "22.072207720506754 462.9877001958095",
+   "size": "540 90"
+  },
+  {
+   "key": "i_social",
+   "category": "beamCard",
+   "label": "Impact: Keresahan Sosial",
+   "subtext": "Hoaks yang lolos terus menyebar dan memicu kesalahpahaman serta keresahan di masyarakat.",
+   "name": "Impact",
+   "type": "Impact",
+   "color": "#ef9a9a",
+   "stroke": "#c62828",
+   "loc": "1608.6235299591174 145.17110983418843",
+   "size": "260 90"
+  },
+  {
+   "key": "i_trust",
+   "category": "beamCard",
+   "label": "Impact: Erosi Kepercayaan pada Sistem",
+   "subtext": "Pengguna berhenti memercayai sistem setelah menemui vonis yang keliru.",
+   "name": "Impact",
+   "type": "Impact",
+   "color": "#ef9a9a",
+   "stroke": "#c62828",
+   "loc": "1910 140",
+   "size": "280 90"
+  },
+  {
+   "key": "i_reputation",
+   "category": "beamCard",
+   "label": "Impact: Kerugian Reputasi Sumber Sah",
+   "subtext": "Media atau narasumber yang benar dirugikan karena kontennya salah ditandai sebagai hoaks.",
+   "name": "Impact",
+   "type": "Impact",
+   "color": "#ef9a9a",
+   "stroke": "#c62828",
+   "loc": "2220 140",
+   "size": "270 90"
+  },
+  {
+   "key": "c_hoax_spread",
+   "category": "beamCard",
+   "label": "Consequence: Hoaks Lolos dan Menyebar",
+   "subtext": "Klaim hoaks dinilai kredibel sehingga tidak diberi peringatan.",
+   "name": "Consequence",
+   "type": "Consequence",
+   "color": "#fce4ec",
+   "stroke": "#e91e63",
+   "loc": "1650 280",
+   "size": "270 90"
+  },
+  {
+   "key": "c_flag_legit",
+   "category": "beamCard",
+   "label": "Consequence: Sumber Sah Dicap Hoaks",
+   "subtext": "Konten yang sebenarnya benar disajikan dengan indikasi kredibilitas rendah.",
+   "name": "Consequence",
+   "type": "Consequence",
+   "color": "#fce4ec",
+   "stroke": "#e91e63",
+   "loc": "1960 280",
+   "size": "280 90"
+  },
+  {
+   "key": "r_fp",
+   "category": "beamCard",
+   "label": "Risk: Positif Palsu",
+   "subtext": "Berita atau klaim yang benar salah diklasifikasikan sebagai hoaks.",
+   "name": "Risk",
+   "type": "Risk",
+   "color": "#fff3e0",
+   "stroke": "#fb8c00",
+   "loc": "1450 420",
+   "size": "230 90"
+  },
+  {
+   "key": "r_fn",
+   "category": "beamCard",
+   "label": "Risk: Negatif Palsu",
+   "subtext": "Klaim hoaks lolos dan dinilai sebagai fakta.",
+   "name": "Risk",
+   "type": "Risk",
+   "color": "#fff3e0",
+   "stroke": "#fb8c00",
+   "loc": "1720 420",
+   "size": "220 90"
+  },
+  {
+   "key": "r_stance",
+   "category": "beamCard",
+   "label": "Risk: Salah Deteksi Sikap",
+   "subtext": "Teks yang mengoreksi hoaks dianggap mendukungnya atau sebaliknya, sehingga bukti menyesatkan.",
+   "name": "Risk",
+   "type": "Risk",
+   "color": "#fff3e0",
+   "stroke": "#fb8c00",
+   "loc": "2380 420",
+   "size": "290 90"
+  },
+  {
+   "key": "rc_curation",
+   "category": "beamCard",
+   "label": "Risk Control: Audit Shortcut & Gerbang 200 Kata",
+   "subtext": "Audit artefak sumber, classifier hanya untuk teks ≥ 200 kata, dan uji lintas sumber (Mendeley 600).",
+   "name": "RiskControl",
+   "type": "RiskControl",
+   "color": "#e8f5e9",
+   "stroke": "#388e3c",
+   "loc": "1180 560",
+   "size": "250 90"
+  },
+  {
+   "key": "rs_bias",
+   "category": "beamCard",
+   "label": "Risk Source: Shortcut pada Data Latih",
+   "subtext": "Mafindo: panjang teks dan gaya sumber bocor sebagai sinyal label (teks < 100 kata 91–97% hoaks).",
+   "name": "RiskSource",
+   "type": "RiskSource",
+   "color": "#fffde7",
+   "stroke": "#f9a825",
+   "loc": "1460 560",
+   "size": "280 90"
+  },
+  {
+   "key": "rc_threshold",
+   "category": "beamCard",
+   "label": "Risk Control: Ambang & Tinjauan Manusia",
+   "subtext": "Kredibilitas rendah hanya bila padanan ≥ 0,837 + stance supports; refutes atau ragu diteruskan ke tinjauan manusia.",
+   "name": "RiskControl",
+   "type": "RiskControl",
+   "color": "#e8f5e9",
+   "stroke": "#388e3c",
+   "loc": "1770 560",
+   "size": "260 90"
+  },
+  {
+   "key": "rc_dbupdate",
+   "category": "beamCard",
+   "label": "Risk Control: Pembaruan Berkala Basis Data",
+   "subtext": "Memutakhirkan daftar klaim terbantah dari Komdigi secara berkala.",
+   "name": "RiskControl",
+   "type": "RiskControl",
+   "color": "#e8f5e9",
+   "stroke": "#388e3c",
+   "loc": "1700 680",
+   "size": "270 90"
+  },
+  {
+   "key": "rs_stale",
+   "category": "beamCard",
+   "label": "Risk Source: Basis Data Bantahan Usang",
+   "subtext": "Daftar klaim terbantah tidak lengkap atau terlambat diperbarui.",
+   "name": "RiskSource",
+   "type": "RiskSource",
+   "color": "#fffde7",
+   "stroke": "#f9a825",
+   "loc": "2010 680",
+   "size": "270 90"
+  },
+  {
+   "key": "rc_stanceverify",
+   "category": "beamCard",
+   "label": "Risk Control: Bukti Tertelusur & Pengaman Entitas",
+   "subtext": "Klaim rujukan dan label sikap ditampilkan; supports ditahan bila input menyebut entitas yang tidak ada di klaim.",
+   "name": "RiskControl",
+   "type": "RiskControl",
+   "color": "#e8f5e9",
+   "stroke": "#388e3c",
+   "loc": "2570 680",
+   "size": "290 90"
+  },
+  {
+   "key": "r_ner",
+   "category": "beamCard",
+   "label": "Risk: Ekstraksi Entitas Keliru",
+   "subtext": "Model NER melewatkan atau salah menandai entitas dan span CLAIM, sehingga pengaman entitas pada verdict menjadi keliru.",
+   "name": "Risk",
+   "type": "Risk",
+   "color": "#fff3e0",
+   "stroke": "#fb8c00",
+   "loc": "1075.817118906266 423.102656431957",
+   "size": "300 90"
+  },
+  {
+   "key": "rs_informal",
+   "category": "beamCard",
+   "label": "Risk Source: Teks Informal dan Noisy",
+   "subtext": "Teks media sosial memuat singkatan, salah ketik, dan kapitalisasi tidak konsisten yang menyulitkan pengenalan entitas.",
+   "name": "RiskSource",
+   "type": "RiskSource",
+   "color": "#fffde7",
+   "stroke": "#f9a825",
+   "loc": "777.2548406567303 555.8630931955372",
+   "size": "300 90"
+  },
+  {
+   "key": "rc_ner_norm",
+   "category": "beamCard",
+   "label": "Risk Control: Augmentasi Teks Informal",
+   "subtext": "Menambah salinan informal (huruf kecil, singkatan, typo) pada data latih CLAIM; normalisasi teks diuji dan tidak membantu.",
+   "name": "RiskControl",
+   "type": "RiskControl",
+   "color": "#e8f5e9",
+   "stroke": "#388e3c",
+   "loc": "909.9770365267543 676.897343568043",
+   "size": "320 90"
+  },
+  {
+   "key": "verdict_rules",
+   "label": "Aturan Verdict\n(bukti didahulukan)",
+   "name": "Deduce",
+   "type": "Deduce",
+   "shape": "RoundedRectangle",
+   "color": "#ffcdcd",
+   "stroke": "#4c003bff",
+   "loc": "2875.0 840",
+   "parameter1": 15,
+   "width": 180,
+   "height": 60
+  },
+  {
+   "key": "rules_model",
+   "label": "Aturan\nKeputusan",
+   "name": "Model",
+   "type": "Model",
+   "shape": "Hexagon",
+   "color": "#edd3f3ff",
+   "stroke": "#8B4F8B",
+   "loc": "2875.0 1000",
+   "parameter1": 1,
+   "width": 170,
+   "height": 65
+  },
+  {
+   "key": "cls_train_data",
+   "label": "Mafindo-2024\n(23.641 artikel)",
+   "name": "Data",
+   "type": "Data",
+   "shape": "Rectangle",
+   "color": "#90ee90",
+   "stroke": "#2d7a2d",
+   "loc": "1120 1130",
+   "width": 190,
+   "height": 60
+  },
+  {
+   "key": "cls_train",
+   "label": "Fine-tuning\nKlasifikasi",
+   "name": "Train",
+   "type": "Train",
+   "shape": "RoundedRectangle",
+   "color": "#ffc2a0",
+   "stroke": "#c05f30",
+   "loc": "1340 1130",
+   "parameter1": 15,
+   "width": 160,
+   "height": 60
+  }
+ ],
+ "linkDataArray": [
+  {
+   "key": "l_actor_input",
+   "from": "actor_user",
+   "to": "input_text"
+  },
+  {
+   "key": "l_input_preprocess",
+   "from": "input_text",
+   "to": "preprocess"
+  },
+  {
+   "key": "l_preprocess_tokens",
+   "from": "preprocess",
+   "to": "tokens"
+  },
+  {
+   "key": "l_tokens_ner",
+   "from": "tokens",
+   "to": "ner_infer"
+  },
+  {
+   "key": "l_nertraindata_nertrain",
+   "from": "ner_train_data",
+   "to": "ner_train"
+  },
+  {
+   "key": "l_nertrain_nermodel",
+   "from": "ner_train",
+   "to": "ner_model"
+  },
+  {
+   "key": "l_nermodel_ner",
+   "from": "ner_model",
+   "to": "ner_infer"
+  },
+  {
+   "key": "l_ner_entities",
+   "from": "ner_infer",
+   "to": "entities"
+  },
+  {
+   "key": "l_tokens_feat",
+   "from": "tokens",
+   "to": "feature_extract"
+  },
+  {
+   "key": "l_feat_features",
+   "from": "feature_extract",
+   "to": "features"
+  },
+  {
+   "key": "l_features_cls",
+   "from": "features",
+   "to": "cls_infer"
+  },
+  {
+   "key": "l_clsmodel_cls",
+   "from": "cls_model",
+   "to": "cls_infer"
+  },
+  {
+   "key": "l_cls_label",
+   "from": "cls_infer",
+   "to": "cls_label"
+  },
+  {
+   "key": "l_claimdb_sim",
+   "from": "claim_db",
+   "to": "sim_retrieve"
+  },
+  {
+   "key": "l_embmodel_sim",
+   "from": "emb_model",
+   "to": "sim_retrieve"
+  },
+  {
+   "key": "l_sim_candidates",
+   "from": "sim_retrieve",
+   "to": "candidates"
+  },
+  {
+   "key": "l_candidates_stance",
+   "from": "candidates",
+   "to": "stance_infer"
+  },
+  {
+   "key": "l_stancemodel_stance",
+   "from": "stance_model",
+   "to": "stance_infer"
+  },
+  {
+   "key": "l_stance_evidence",
+   "from": "stance_infer",
+   "to": "evidence"
+  },
+  {
+   "key": "a_rfp_cls",
+   "from": "r_fp",
+   "to": "cls_infer",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rfn_cls",
+   "from": "r_fn",
+   "to": "cls_infer",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rstance_stance",
+   "from": "r_stance",
+   "to": "stance_infer",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rsbias_clsmodel",
+   "from": "rs_bias",
+   "to": "cls_model",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rsbias_rfp",
+   "from": "rs_bias",
+   "to": "r_fp",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rsstale_claimdb",
+   "from": "rs_stale",
+   "to": "claim_db",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rsstale_rfn",
+   "from": "rs_stale",
+   "to": "r_fn",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rcthreshold_rfp",
+   "from": "rc_threshold",
+   "to": "r_fp",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rcthreshold_rfn",
+   "from": "rc_threshold",
+   "to": "r_fn",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rcdbupdate_rsstale",
+   "from": "rc_dbupdate",
+   "to": "rs_stale",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rcdbupdate_claimdb",
+   "from": "rc_dbupdate",
+   "to": "claim_db",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rccuration_rsbias",
+   "from": "rc_curation",
+   "to": "rs_bias",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rccuration_clsmodel",
+   "from": "rc_curation",
+   "to": "cls_model",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rcstance_rstance",
+   "from": "rc_stanceverify",
+   "to": "r_stance",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rcstance_stance",
+   "from": "rc_stanceverify",
+   "to": "stance_infer",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rfp_cflag",
+   "from": "r_fp",
+   "to": "c_flag_legit",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rstance_cflag",
+   "from": "r_stance",
+   "to": "c_flag_legit",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rfn_choax",
+   "from": "r_fn",
+   "to": "c_hoax_spread",
+   "category": "annotation"
+  },
+  {
+   "key": "a_cflag_irep",
+   "from": "c_flag_legit",
+   "to": "i_reputation",
+   "category": "annotation"
+  },
+  {
+   "key": "a_cflag_itrust",
+   "from": "c_flag_legit",
+   "to": "i_trust",
+   "category": "annotation"
+  },
+  {
+   "key": "a_choax_isocial",
+   "from": "c_hoax_spread",
+   "to": "i_social",
+   "category": "annotation"
+  },
+  {
+   "key": "a_choax_itrust",
+   "from": "c_hoax_spread",
+   "to": "i_trust",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rner_ner",
+   "from": "r_ner",
+   "to": "ner_infer",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rsinformal_rner",
+   "from": "rs_informal",
+   "to": "r_ner",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rsinformal_ner",
+   "from": "rs_informal",
+   "to": "ner_infer",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rcnernorm_rner",
+   "from": "rc_ner_norm",
+   "to": "r_ner",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rner_cflag",
+   "from": "r_ner",
+   "to": "c_flag_legit",
+   "category": "annotation"
+  },
+  {
+   "key": "a_rner_choax",
+   "from": "r_ner",
+   "to": "c_hoax_spread",
+   "category": "annotation"
+  },
+  {
+   "from": "tokens",
+   "to": "sim_retrieve",
+   "key": "l_new_tokens_sim_retrieve"
+  },
+  {
+   "from": "evidence",
+   "to": "verdict_rules",
+   "key": "l_new_evidence_verdict_rules"
+  },
+  {
+   "from": "cls_label",
+   "to": "verdict_rules",
+   "key": "l_new_cls_label_verdict_rules"
+  },
+  {
+   "from": "entities",
+   "to": "verdict_rules",
+   "key": "l_new_entities_verdict_rules"
+  },
+  {
+   "from": "rules_model",
+   "to": "verdict_rules",
+   "key": "l_new_rules_model_verdict_rules"
+  },
+  {
+   "from": "verdict_rules",
+   "to": "verdict",
+   "key": "l_new_verdict_rules_verdict"
+  },
+  {
+   "from": "cls_train_data",
+   "to": "cls_train",
+   "key": "l_new_cls_train_data_cls_train"
+  },
+  {
+   "from": "cls_train",
+   "to": "cls_model",
+   "key": "l_new_cls_train_cls_model"
+  },
+  {
+   "from": "rc_ner_norm",
+   "to": "ner_train_data",
+   "category": "annotation",
+   "key": "l_new_rc_ner_norm_ner_train_data"
+  },
+  {
+   "from": "rc_threshold",
+   "to": "verdict",
+   "category": "annotation",
+   "key": "l_new_rc_threshold_verdict"
+  }
+ ]
+}
